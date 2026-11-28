@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSAT Survey</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 0; color: #1f2937; background: #f3f4f6; }
+    header { background: #111827; color: #fff; padding: 12px 20px; }
+    h1 { font-size: 18px; margin: 0; }
+    .data-through { margin: 3px 0 0; color: #d1d5db; font-size: 11px; }
+    .bar { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; padding: 12px 20px; }
+    button { padding: 6px 8px; font: inherit; }
+    .multi-filter { position: relative; font-size: 12px; }
+    .multi-filter summary { cursor: pointer; border: 1px solid #9ca3af; background: white; padding: 6px 8px; }
+    .multi-options { position: absolute; z-index: 4; background: white; border: 1px solid #9ca3af; min-width: 180px; max-height: 240px; overflow: auto; padding: 6px; box-shadow: 0 2px 6px #0003; }
+    .multi-options label { display: flex; align-items: center; gap: 4px; padding: 2px; white-space: nowrap; }
+    .wrap { overflow: auto; max-height: calc(100vh - 140px); margin: 0 20px 20px; background: #fff; border: 1px solid #d1d5db; }
+    table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+    th, td { padding: 6px 10px; border-bottom: 1px solid #e5e7eb; text-align: center; }
+    th { position: sticky; top: 0; background: #e5e7eb; }
+    th button { background: none; border: 0; cursor: pointer; font-weight: 600; }
+    tbody tr:hover { background: #f9fafb; }
+    .message { margin: 0 20px 10px; }
+  </style>
+</head>
+<body>
+  <header><h1>CSAT Survey</h1><p id="data-through" class="data-through"></p></header>
+  <div class="bar">
+    <details class="multi-filter" data-key="region"><summary>Regions</summary><div class="multi-options"></div></details>
+    <details class="multi-filter" data-key="district"><summary>Districts</summary><div class="multi-options"></div></details>
+    <details class="multi-filter" data-key="store"><summary>Stores</summary><div class="multi-options"></div></details>
+    <details class="multi-filter" data-key="score"><summary>Customer Satisfaction</summary><div class="multi-options"></div></details>
+    <button id="clear" type="button">Clear filters</button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <p id="message" class="message" role="status"></p>
+  <div class="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
