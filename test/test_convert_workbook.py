@@ -22,8 +22,8 @@ class ConvertTest(unittest.TestCase):
         self.book = Workbook()
         sheet = self.book.active
         sheet.append(list(converter.EXPECTED))
-        sheet.append([None, None, None, datetime.datetime(2026, 11, 1, 14, 53), "store", "rep", 0, 7, "Yes"])
-        sheet.append(["WEST", "D2", "Location 2", datetime.datetime(2026, 11, 2), "other", "rep2", 10, None, None])
+        sheet.append([None, None, None, datetime.datetime(2026, 11, 1, 14, 53), "store", "rep", 0, 7, "Yes", "Helpful service"])
+        sheet.append(["WEST", "D2", "Location 2", datetime.datetime(2026, 11, 2), "other", "rep2", 10, None, None, None])
         locations = self.book.create_sheet("Location List")
         locations.append(["Qualtrics Store Name", "STORE NAME", "DISTRICT", "REGION"])
         locations.append(["store", "Location 1", "D1", "CENTRAL"])
@@ -40,10 +40,11 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(data["rows"][0], {
             "region": "CENTRAL", "district": "D1", "location": "Location 1",
             "timestamp": "2026-11-01 14:53:00", "store": "store",
-            "representative": "rep", "score": 0, "resolution": "Yes",
+            "representative": "rep", "score": 0, "resolution": "Yes", "feedback": "Helpful service",
         })
         self.assertEqual(data["rows"][1]["region"], "WEST")
         self.assertEqual(data["rows"][1]["resolution"], "")
+        self.assertEqual(data["rows"][1]["feedback"], "")
 
     def test_rejects_bad_date_and_score(self):
         self.book["Date"]["A1"] = "not a date"
@@ -54,8 +55,13 @@ class ConvertTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "score"):
             self.run_converter()
 
+    def test_retains_feedback_only_row(self):
+        self.book.worksheets[0].append([None] * 9 + ["  Please follow up  "])
+        data = self.run_converter()
+        self.assertEqual(data["rows"][-1]["feedback"], "Please follow up")
+
     def test_rejects_wrong_headers(self):
-        self.book.worksheets[0]["B1"] = "Unexpected"
+        self.book.worksheets[0]["J1"] = "Unexpected"
         with self.assertRaisesRegex(ValueError, "headers"):
             self.run_converter()
 

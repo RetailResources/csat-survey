@@ -4,7 +4,7 @@ const columns = [
   ["district", "District"], ["location", "Location"],
   ["timestamp", "Interaction Timestamp (-08:00 GMT)"], ["store", "Store"],
   ["representative", "Representative"], ["score", "Customer Satisfaction"],
-  ["resolution", "Resolution"],
+  ["resolution", "Resolution"], ["feedback", "Customer Feedback"],
 ];
 const labels = { region: "Regions", district: "Districts", store: "Stores", representative: "Representatives", score: "Customer Satisfaction" };
 const filters = [...document.querySelectorAll(".multi-filter")];
@@ -38,6 +38,7 @@ function render() {
     const tr = document.createElement("tr");
     for (const [key] of columns) {
       const td = document.createElement("td");
+      if (key === "feedback") td.className = "feedback";
       const value = row[key];
       td.textContent = value === null || value === "" ? "—" : key === "timestamp" ? formatDate(value) : String(value);
       tr.append(td);

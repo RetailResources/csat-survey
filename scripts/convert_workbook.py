@@ -10,7 +10,7 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = ("Region", "District", "Location", "Interaction Timestamp (-08:00 GMT)",
             "Store", "Representative", "Customer Satisfaction", "Likelihood to Recommend",
-            "Resolution")
+            "Resolution", "Customer Feedback - EN")
 
 
 def text(value):
@@ -28,8 +28,8 @@ def convert(source, destination):
             raise ValueError("The workbook must contain a survey sheet and a final date sheet.")
         sheet = workbook.worksheets[0]
         headers = next(sheet.iter_rows(min_row=1, max_row=1, values_only=True), ())
-        if tuple(text(value) for value in headers[:9]) != EXPECTED:
-            raise ValueError("The first sheet's columns A–I do not match the expected survey headers.")
+        if tuple(text(value) for value in headers[:10]) != EXPECTED:
+            raise ValueError("The first sheet's columns A–J do not match the expected survey headers.")
         report_date = workbook.worksheets[-1]["A1"].value
         if not isinstance(report_date, (datetime.datetime, datetime.date)):
             raise ValueError("The final sheet's A1 must contain an Excel date.")
@@ -53,10 +53,10 @@ def convert(source, destination):
                 locations[store] = entry
 
         rows = []
-        for number, row in enumerate(sheet.iter_rows(min_row=2, max_col=9, values_only=True), 2):
+        for number, row in enumerate(sheet.iter_rows(min_row=2, max_col=10, values_only=True), 2):
             if not any(value is not None and value != "" for value in row):
                 continue
-            region, district, location, timestamp, store, representative, score, _, resolution = row
+            region, district, location, timestamp, store, representative, score, _, resolution, feedback = row
             lookup = locations.get(text(store), ("", "", ""))
             region, district, location = [text(value) or lookup[i] for i, value in enumerate((region, district, location))]
             if score is not None and score != "":
@@ -68,7 +68,7 @@ def convert(source, destination):
             rows.append({"region": region, "district": district, "location": location,
                          "timestamp": text(timestamp), "store": text(store),
                          "representative": text(representative), "score": score,
-                         "resolution": text(resolution)})
+                         "resolution": text(resolution), "feedback": text(feedback)})
         if not rows:
             raise ValueError("The survey sheet contains no data rows.")
         destination.parent.mkdir(parents=True, exist_ok=True)
