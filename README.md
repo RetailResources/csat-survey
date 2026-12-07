@@ -1,6 +1,6 @@
 # CSAT Survey
 
-Survey responses from `Central_CSAT.xlsx`, with multi-select region, district, store, and customer satisfaction score filters. CENTRAL is selected initially; clearing all filters includes every row, including rows without a region. Click a heading to sort. The table displays workbook columns B, C, D, E, F, G, and I.
+Survey responses from `Central_CSAT.xlsx`, with multi-select region, district, store, representative, and customer satisfaction score filters. CENTRAL is selected initially; clearing all filters includes every row, including rows without a region. Click a heading to sort. The table displays workbook columns B, C, D, E, F, G, and I.
 
 The first sheet must have the same headers and column layout as the supplied workbook. The report date is read from cell A1 of the last sheet. For uncached or blank region, district, and location values, the converter looks up the store in the `Location List` sheet when available. Unmatched values remain blank.
 

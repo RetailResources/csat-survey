@@ -6,7 +6,7 @@ const columns = [
   ["representative", "Representative"], ["score", "Customer Satisfaction"],
   ["resolution", "Resolution"],
 ];
-const labels = { region: "Regions", district: "Districts", store: "Stores", score: "Customer Satisfaction" };
+const labels = { region: "Regions", district: "Districts", store: "Stores", representative: "Representatives", score: "Customer Satisfaction" };
 const filters = [...document.querySelectorAll(".multi-filter")];
 const state = { rows: [], key: "timestamp", direction: -1 };
 const $ = (id) => document.getElementById(id);
